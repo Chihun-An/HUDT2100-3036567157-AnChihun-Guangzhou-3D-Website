@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guangzhou 3D Website</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      overflow-x: hidden;
+      background: white;
+    }
+
+    /* 🔥 NAV BAR */
+    #nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+
+  padding: 20px;
+  z-index: 999;
+
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+
+  font-weight: bold;
+}
+
+    #nav div {
+      cursor: pointer;
+    }
+
+    /* 🔥 3D canvas */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* 🔥 sections */
+    section {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      padding: 120px;
+      background: white;
+    }
+
+    #home {
+      height: 100vh;
+    }
+
+    #about {
+      background: #f5f7ff;
+    }
+
+    #why {
+      background: #ffffff;
+    }
+
+    #scenes {
+      background: #f8f8f8;
+    }
+
+    .scene-card {
+      padding: 20px;
+      margin: 20px 0;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    /* popup */
+    #popup {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      max-width: 400px;
+      display: none;
+      z-index: 10;
+      border-radius: 10px;
+    }
+
+    #popup img {
+      width: 100%;
+      border-radius: 8px;
+    }
+  </style>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+<!-- 🔥 NAV -->
+<div id="nav">
+  <div onclick="goSection('home')">Home</div>
+  <div onclick="goSection('about')">About</div>
+  <div onclick="goSection('why')">Why Guangzhou</div>
+  <div onclick="goSection('scenes')">Scenes</div>
+</div>
+
+<!-- 🔥 POPUP -->
+<div id="popup">
+  <img id="popup-img">
+  <div id="popup-text"></div>
+</div>
+
+<!-- 🔥 SECTIONS -->
+<div id="home"></div>
+
+<section id="about">
+  <h1 style="font-size:40px; margin-bottom:40px;">About Me</h1>
+
+  <p style="font-size:18px; line-height:1.8; margin-bottom:20px;">
+    Before introducing this website, I’d like to briefly introduce myself. If you’re curious, feel free to read on.
+  </p>
+
+  <p style="font-size:18px; line-height:1.8; margin-bottom:20px;">
+    My story is not defined by one place, but by a series of cities, transitions, and new beginnings that gradually shaped who I am today.
+  </p>
+
+  <p style="font-size:18px; line-height:1.8; margin-bottom:20px;">
+    I was born on September 21, 2002, in South Korea, where I spent my early childhood and completed elementary school. That period was stable and familiar—my first foundation in education and identity.
+  </p>
+
+  <p style="font-size:18px; line-height:1.8; margin-bottom:20px;">
+    Everything changed in middle school, when my father was assigned overseas as an expatriate. I moved to Guangzhou, China, without knowing a single word of Chinese.
+  </p>
+
+  <p style="font-size:18px; line-height:1.8; margin-bottom:20px;">
+    What began as a complete language barrier slowly became one of the most formative chapters of my life. I adapted to a new environment and eventually graduated, gaining not only education but also a new language and perspective.
+  </p>
+
+  <p style="font-size:18px; line-height:1.8; margin-bottom:20px;">
+    After my father returned to Korea, my family moved again—this time to the United States, where I attended high school as an international student.
+  </p>
+
+  <p style="font-size:18px; line-height:1.8; margin-bottom:20px;">
+    After graduation, I moved to Hong Kong for university, continuing my journey in another international environment.
+  </p>
+
+  <p style="font-size:18px; line-height:1.8; margin-bottom:20px;">
+    In August 2023, I began my mandatory military service in South Korea and was discharged on February 13, 2025. I returned to university in September 2025.
+  </p>
+
+  <p style="font-size:18px; line-height:1.8;">
+    My life has never been tied to a single city. It has been shaped by movement, adaptation, and change. This website reflects one of those places that left a lasting impact: Guangzhou.
+  </p>
+</section>
+
+<section id="why">
+  <h1 style="font-size:40px; margin-bottom:40px;">Why Guangzhou?</h1>
+
+  <p style="font-size:18px; line-height:1.8; margin-bottom:20px;">
+    Guangzhou is where my journey as an international student truly began.
+  </p>
+
+  <p style="font-size:18px; line-height:1.8; margin-bottom:20px;">
+    What was originally planned as a three-year overseas assignment gradually turned into something much longer. Without realizing it at the time, that initial move set the foundation for a life spent entirely outside of my home country. In that sense, Guangzhou is not just another place I lived—it is the starting point of everything that followed.
+  </p>
+
+  <p style="font-size:18px; line-height:1.8; margin-bottom:20px;">
+    It was there that I first learned how to adapt to a completely unfamiliar environment, both academically and culturally. Studying in a language I had not yet mastered, navigating a new school system, and building a daily life from scratch all became part of my early growth.
+  </p>
+
+  <p style="font-size:18px; line-height:1.8; margin-bottom:20px;">
+    Over time, those challenges turned into experiences that shaped my independence, resilience, and perspective.
+  </p>
+
+  <p style="font-size:18px; line-height:1.8; margin-bottom:20px;">
+    More than anything, Guangzhou holds my earliest memories of living abroad. It is where I struggled, adjusted, grew, and eventually became comfortable in a world far from home.
+  </p>
+
+  <p style="font-size:18px; line-height:1.8;">
+    Because of that, it carries a sense of familiarity and nostalgia that no other place can replace. This website is, in many ways, a reflection of that beginning—the place where my international journey quietly started to unfold.
+  </p>
+</section>
+
+<section id="scenes">
+  <h1>Scenes</h1>
+
+  <div class="scene-card" onclick="this.classList.toggle('open')">
+    Canton Tower
+    <div class="scene-detail">
+      Canton Tower is one of the most iconic landmarks in Guangzhou, China, and it is often called the symbol of the city. Opened in 2010, the tower is about 600 meters tall and is famous for its unique twisted design, which gives it the nickname “Xiaomanyao,” meaning “slim waist.” Located near the Pearl River, it offers stunning panoramic views of the city, especially at night when the skyline lights up. Visitors can enjoy observation decks, the Bubble Tram at the top of the tower, and even a revolving restaurant. It became especially well known during the 2010 Asian Games and remains one of the most popular tourist attractions in Guangzhou.
+    </div>
+  </div>
+
+  <div class="scene-card" onclick="this.classList.toggle('open')">
+    Huacheng Square
+    <div class="scene-detail">
+      A peaceful open space filled with family walks and emotional memories. The heart of modern Guangzhou. Huacheng Square, also known as Flower City Square, is one of the most famous public spaces in Guangzhou and is often called the “city living room.” Located in the center of Zhujiang New Town, it is surrounded by important landmarks such as the Guangzhou Opera House, Guangdong Museum, and the Guangzhou Library. The square is known for its wide open space, beautiful fountains, gardens, and impressive night views of Canton Tower across the Pearl River. It is a popular place for both locals and tourists to relax, take walks, and enjoy the modern atmosphere of the city.
+    </div>
+  </div>
+
+  <div class="scene-card" onclick="this.classList.toggle('open')">
+    IFC
+    <div class="scene-detail">
+      Guangzhou International Finance Center, commonly known as IFC, is one of the most recognizable skyscrapers in Guangzhou and a key symbol of the city’s modern business district. Located in Zhujiang New Town, it stands at 438 meters tall and is one of the tallest buildings in southern China. Completed in 2010, the tower is mainly used for offices, luxury hotels, and high-end shopping. Its sleek glass design and impressive height make it a major part of Guangzhou’s skyline, especially when viewed from Huacheng Square or across the Pearl River. IFC represents Guangzhou’s rapid economic growth and international business presence.
+    </div>
+  </div>
+
+  <div class="scene-card" onclick="this.classList.toggle('open')">
+    K11
+    <div class="scene-detail">
+      K11 Guangzhou is a modern shopping mall and lifestyle complex located in Zhujiang New Town, Guangzhou’s central business district. It is part of the K11 brand, which combines art, culture, and retail in one space. The mall is known for its artistic interior design, exhibitions, and high-end shopping experience, offering a mix of luxury brands, restaurants, and creative spaces. Unlike traditional malls, K11 often features rotating art installations and cultural events, making it feel more like a gallery than just a shopping center. Its location near landmarks like Huacheng Square and Guangzhou International Finance Center makes it a popular destination for both locals and tourists.
+    </div>
+  </div>
+
+  <div class="scene-card" onclick="this.classList.toggle('open')">
+    Zhongxin Square
+    <div class="scene-detail">
+      Zhujiang New Town Central Square, often referred to as Zhongxin Square (中心广场), is a major open public space located in the heart of Guangzhou’s Zhujiang New Town district. It serves as part of the city’s central axis landscape design, connecting key cultural and commercial landmarks. The square is surrounded by modern skyscrapers, including Guangzhou International Finance Center, and is close to major attractions like Huacheng Square. Known for its clean, spacious layout and impressive city views, it is a popular place for walking, photography, and experiencing Guangzhou’s highly modern urban atmosphere.
+    </div>
+  </div>
+
+  <div class="scene-card" onclick="this.classList.toggle('open')">
+    CTF Finance Center
+    <div class="scene-detail">
+      Guangzhou CTF Finance Centre, also known as the Chow Tai Fook Finance Centre, is one of the tallest skyscrapers in Guangzhou and a major landmark in the city’s modern skyline. Standing at about 530 meters, it is part of the Zhujiang New Town skyline cluster and represents Guangzhou’s rapid economic development and global connectivity. The building is used for offices, a luxury hotel, and high-end residences, and it is known for its sleek, minimalist glass design. Along with nearby towers like Guangzhou International Finance Center, it forms a striking skyline view that can also be seen from places like Huacheng Square.
+    </div>
+  </div>
+</section>
+
+<style>
+.scene-detail {
+  display: none;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+.scene-card {
+  padding: 20px;
+  margin: 20px 0;
+  background: white;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.scene-card.open .scene-detail {
+  display: block;
+}
+</style>
+
+<!-- 🔥 THREE.JS -->
+<script type="module">
+
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+/* SCENE */
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  75,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  10000
+);
+
+camera.position.set(45, 200, -1000);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.getElementById("home").appendChild(renderer.domElement);
+
+/* CONTROLS */
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0, 0);
+controls.update();
+
+/* LIGHT */
+scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+
+const light = new THREE.DirectionalLight(0xffffff, 1.2);
+light.position.set(10, 20, 10);
+scene.add(light);
+
+/* MODEL */
+const loader = new GLTFLoader();
+
+loader.load("assets/canton.glb", (gltf) => {
+  const model = gltf.scene;
+  model.scale.set(0.5, 0.5, 0.5);
+
+  const box = new THREE.Box3().setFromObject(model);
+  const center = box.getCenter(new THREE.Vector3());
+  model.position.sub(center);
+
+  scene.add(model);
+});
+
+/* HOTSPOTS */
+const hotspots = [];
+
+function createHotspot(x, y, z, img, text) {
+  const hotspot = new THREE.Mesh(
+    new THREE.SphereGeometry(9),
+    new THREE.MeshBasicMaterial({ color: 0xff0000 })
+  );
+
+  hotspot.position.set(x, y, z);
+  hotspot.userData = { img, text };
+
+  scene.add(hotspot);
+  hotspots.push(hotspot);
+}
+
+/* DATA */
+createHotspot(-2.2, 175, -647, "assets/canton_tower.jpg", "Canton Tower Memory: The most iconic landmark of Guangzhou. Although I have only been inside the tower twice, it was always the building that stood out the most during my time living in the city. The tower truly comes alive at night. During the day, it is simply tall and symbolic, but when the rainbow lights illuminate it in the evening, it becomes incredibly beautiful. Just like Huacheng Square, looking at the tower brings back vivid memories of my middle school years — a time that felt colorful and full of life. Knowing that I can never return to that period makes these memories even more nostalgic and bittersweet.");
+createHotspot(-2.2, -120, 25, "assets/huacheng_square.jpg", "Huacheng Square Memory: This was one of my earliest places of comfort when I first moved to Guangzhou. I used to come here in the evenings with my family and friends, enjoying the cool night air while taking long walks. Even now, whenever I visit Guangzhou, this is still one of the places I always return to. The lights at night are both harmonious and vibrant, and walking through the square always makes my worries fade away. Standing in the center and looking at the illuminated Canton Tower feels incredibly grand and unforgettable. This place holds many of my childhood memories.");
+createHotspot(68, 100, -173, "assets/ifc.jpg", "IFC Memory: One of the most striking buildings around Huacheng Square. True to its name as an International Finance Center, its exterior is clean, modern, and elegantly restrained yet visually impressive. I visited this place a few times with my family when I was younger, sometimes even having meals inside the building. From the observation area, the view over Huacheng Square, Canton Tower, and the Pearl River is truly breathtaking. This building represents one of the reasons why Guangzhou remains so vivid, beautiful, and unforgettable in my memory.");
+createHotspot(-80, -100, -139, "assets/k11.jpg", "K11 Art Mall Memory: This place did not exist as a memory from my childhood, as it was still under construction when I was younger. However, when I returned to Guangzhou as an adult, a close friend from my childhood brought me here — we had meals together and exchanged small gifts. This shopping mall now reminds me of him. He is currently working as a lawyer in Guangzhou, which makes me genuinely admire him. Every time I see this place, I think of our friendship and feel motivated to establish myself properly so that I can one day repay his kindness.");
+createHotspot(20.6, 80, 566.5, "assets/zhongxin.jpg", "Zhongxin Square Memory: This place was one of the locations I frequently visited during my childhood, though not for leisure, but for studying. Inside the Zhongxin building, there was a Kumon center where my mother, who strongly valued education, sent my sibling and me. We would complete worksheets and submit them, and if there were any mistakes, we were expected to redo everything correctly before leaving. However, as children, we sometimes avoided the correction process and would run away after submitting our work. After that, we would casually go downstairs to Häagen-Dazs and enjoy ice cream as if nothing had happened. Even now, whenever I visit the Zhongxin building, these memories come back vividly.");
+createHotspot(-68, 145, -170, "assets/ctf.jpg", "CTF Finance Center: This building was also still under construction during my childhood. I remember looking at it with my younger sister and debating whether it would become taller than IFC or Canton Tower. At that time, it simply felt like another emerging landmark in Guangzhou’s rapidly changing skyline. I never imagined that a close friend of mine would one day work in this very building. This is the same friend who now works as a lawyer in Guangzhou and occasionally meets me at K11 when I visit. Seeing him working in such an impressive place makes me proud, while also making me hope that I, too, can one day work in a place just as remarkable.");
+
+/* CLICK */
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+
+window.addEventListener("click", (event) => {
+
+  mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+  raycaster.setFromCamera(mouse, camera);
+
+  const intersects = raycaster.intersectObjects(hotspots);
+
+  const popup = document.getElementById("popup");
+
+  if (intersects.length > 0) {
+    const data = intersects[0].object.userData;
+
+    popup.style.display = "block";
+    document.getElementById("popup-img").src = data.img;
+    document.getElementById("popup-text").innerText = data.text;
+  } else {
+    popup.style.display = "none";
+  }
+});
+
+/* ANIMATE */
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+
+/* NAV FUNCTION */
+function goSection(id) {
+
+  if (id === "home") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+}
+
+window.goSection = goSection;
+
+</script>
+
+</body>
+</html>
