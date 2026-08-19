@@ -8,7 +8,7 @@ An interactive 3D web experience showcasing Guangzhou's landmarks and urban land
 
 ## 📂 GitHub Repository
 
-This project was developed using Three.js and generative AI to create an interactive 3D visualization of Guangzhou.
+This project was developed using Three.js and generative AI to create an interactive 3D visualization of Guangzhou. (https://chihun-an.github.io/HUDT2100-3036567157-AnChihun-Guangzhou-3D-Website/)
 
 ## ✨ Features
 
